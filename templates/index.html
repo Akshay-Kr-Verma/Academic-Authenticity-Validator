@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Academic Authenticity Validator</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+
+        <div class="brand">
+            AUTHENTI-CERT
+        </div>
+
+        <div class="tagline">
+            AI-Powered Academic Credential Verification
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <section class="hero">
+
+            <h1>
+                Verify Academic Credentials
+            </h1>
+
+            <p>
+                Detect suspicious modifications and assess
+                the authenticity of academic documents using
+                AI-assisted document forensics.
+            </p>
+
+        </section>
+
+
+        <section class="upload-card">
+
+            <div class="upload-icon">
+                📄
+            </div>
+
+            <h2>
+                Upload Academic Document
+            </h2>
+
+            <p>
+                Supported formats: PDF, JPG, JPEG, PNG
+            </p>
+
+            <form
+                action="/verify"
+                method="POST"
+                enctype="multipart/form-data"
+            >
+
+                <label class="file-upload">
+
+                    <input
+                        type="file"
+                        name="document"
+                        accept=".pdf,.jpg,.jpeg,.png"
+                        required
+                    >
+
+                    <span>
+                        Choose Document
+                    </span>
+
+                </label>
+
+                <div id="file-name"></div>
+
+                <button type="submit">
+                    ANALYZE DOCUMENT
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <section class="features">
+
+            <div class="feature">
+
+                <h3>01</h3>
+
+                <h4>Document Analysis</h4>
+
+                <p>
+                    Extracts and analyzes academic information,
+                    institutional details and credential fields.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <h3>02</h3>
+
+                <h4>Visual Forensics</h4>
+
+                <p>
+                    Examines image quality, structural patterns
+                    and potential visual anomalies.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <h3>03</h3>
+
+                <h4>Authenticity Score</h4>
+
+                <p>
+                    Combines multiple signals into a
+                    0–100 authenticity confidence score.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>

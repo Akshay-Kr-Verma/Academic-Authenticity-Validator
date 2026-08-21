@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Verification Result</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+
+        <div class="brand">
+            AUTHENTI-CERT
+        </div>
+
+        <div class="tagline">
+            Document Verification Report
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <section class="result-header">
+
+            <p class="small-title">
+                VERIFICATION RESULT
+            </p>
+
+            <h1>
+                {{ result.status }}
+            </h1>
+
+            <p>
+                {{ filename }}
+            </p>
+
+        </section>
+
+
+        <section class="score-card">
+
+            <div class="score-circle">
+
+                <span>
+                    {{ result.score }}
+                </span>
+
+                <small>
+                    / 100
+                </small>
+
+            </div>
+
+
+            <div class="score-info">
+
+                <h2>
+                    Authenticity Confidence
+                </h2>
+
+                <p>
+                    Risk Level:
+                    <strong>
+                        {{ result.severity }}
+                    </strong>
+                </p>
+
+                <p>
+                    {{ result.recommendation }}
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <section class="analysis-grid">
+
+
+            <div class="analysis-card">
+
+                <h3>
+                    Document Analysis
+                </h3>
+
+                <div class="mini-score">
+                    {{ document.score }}/100
+                </div>
+
+                {% for finding in document.findings %}
+
+                <div class="finding">
+                    ✓ {{ finding }}
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+
+            <div class="analysis-card">
+
+                <h3>
+                    Visual Forensics
+                </h3>
+
+                <div class="mini-score">
+                    {{ image.score }}/100
+                </div>
+
+                {% for finding in image.findings %}
+
+                <div class="finding">
+                    ✓ {{ finding }}
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+
+            <div class="analysis-card">
+
+                <h3>
+                    Metadata Analysis
+                </h3>
+
+                <div class="mini-score">
+                    {{ metadata.score }}/100
+                </div>
+
+                {% for finding in metadata.findings %}
+
+                <div class="finding">
+                    ✓ {{ finding }}
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+
+        </section>
+
+
+        <section class="recommendation">
+
+            <h2>
+                Verification Recommendation
+            </h2>
+
+            <p>
+                {{ result.recommendation }}
+            </p>
+
+        </section>
+
+
+        <section class="explanation">
+
+            <h2>
+                How was this score calculated?
+            </h2>
+
+            <div class="weights">
+
+                <div>
+                    <strong>50%</strong>
+                    <span>Document Analysis</span>
+                </div>
+
+                <div>
+                    <strong>30%</strong>
+                    <span>Visual Forensics</span>
+                </div>
+
+                <div>
+                    <strong>20%</strong>
+                    <span>Metadata Analysis</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <a
+            href="/"
+            class="back-button"
+        >
+            VERIFY ANOTHER DOCUMENT
+        </a>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>
